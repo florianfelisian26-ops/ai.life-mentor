@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Life Mentor</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --card: rgba(255,255,255,0.08);
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(120deg,#020617,#020617,#020617);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+}
+
+header span {
+  color: var(--accent);
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1;}
+}
+
+button {
+  background: var(--accent);
+  color: #020617;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#advice {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <header>
+    <h1>🤖 <span>AI Life Mentor</span></h1>
+    <p>Ushauri wa maisha kulingana na dunia ya sasa</p>
+  </header>
+
+  <div class="card">
+    <h2>📡 Ushauri wa Akili</h2>
+    <p id="advice">Bonyeza chini kupata ushauri wa kizazi cha digital.</p>
+    <button onclick="generateAdvice()">Pata Ushauri</button>
+  </div>
+
+  <div class="card">
+    <h2>🧠 Kumbukumbu</h2>
+    <p id="memory"></p>
+  </div>
+
+  <footer>
+    <p>© 2026 | Built by Florian • Global Web Standard</p>
+  </footer>
+</div>
+
+<script>
+const adviceList = [
+  "Ujuzi unaouzwa duniani ni muhimu kuliko vyeti.",
+  "Simu yako ni ofisi yako, chagua kuitumia kwa busara.",
+  "Anayeanza leo humshinda anayesubiri kesho.",
+  "Usifanye kazi kwa bidii tu — fanya kazi kwa akili.",
+  "Teknolojia haichukui kazi, inachukua watu wasiojifunza.",
+  "Kila dakika online ni fursa au hasara — chagua.",
+  "Jenga kitu kinachofanya kazi hata ukiwa umelala.",
+  "Future ni ya creators, si watchers."
+];
+
+function generateAdvice() {
+  const pick = adviceList[Math.floor(Math.random()*adviceList.length)];
+  document.getElementById("advice").innerText = pick;
+  localStorage.setItem("lastAdvice", pick);
+}
+
+const saved = localStorage.getItem("lastAdvice");
+if(saved){
+  document.getElementById("memory").innerText =
+  "Ushauri wako wa mwisho ulikuwa: \"" + saved + "\"";
+}else{
+  document.getElementById("memory").innerText =
+  "Bado hujapata ushauri wowote.";
+}
+</script>
+
+</body>
+</html>
